@@ -9,11 +9,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Fetch the charity search page
       const response = await fetch("https://www.charitychoice.co.uk/charities/search?q=refugee");
       const html = await response.text();
-      
+
       // Extract charity URLs using regex
       const charityUrlRegex = /<a href="(\/charities\/[^"]+)"/g;
-      const matches = [...html.matchAll(charityUrlRegex)];
-      
+      const matches = Array.from(html.matchAll(charityUrlRegex));
+
       if (matches.length === 0) {
         throw new Error("No charity URLs found");
       }
